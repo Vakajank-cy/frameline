@@ -1181,6 +1181,7 @@ function ask(title, text, buttons) {
 
 function keyLabel(k) { return k ? k.split('+').map((p) => ({ ctrl: isMac ? '⌘' : 'Ctrl', shift: isMac ? '⇧' : 'Shift', alt: isMac ? '⌥' : 'Alt', delete: 'Del', space: 'Space' }[p] || p.toUpperCase())).join(isMac ? '' : '+') : ''; }
 let langPref = 'auto';
+const autoLang = (loc) => { loc = (loc || '').toLowerCase(); return loc.startsWith('lt') ? 'lt' : /^(ru|uk|be)/.test(loc) ? 'ru' : 'en'; };
 const MENUS = () => [
   [t('File'), [
     { label: t('New Project…'), key: 'ctrl+n', action: newProject },
@@ -1210,6 +1211,7 @@ const MENUS = () => [
       { label: 'Auto', check: () => langPref === 'auto', action: () => changeLang('auto') },
       { label: 'English', check: () => langPref === 'en', action: () => changeLang('en') },
       { label: 'Lietuvių', check: () => langPref === 'lt', action: () => changeLang('lt') },
+      { label: 'Русский', check: () => langPref === 'ru', action: () => changeLang('ru') },
     ] },
   ]],
   [t('Clip'), [
@@ -1330,7 +1332,7 @@ async function changeLang(l) {
   langPref = l;
   await host.setSettings({ language: l });
   const s = await host.getSettings();
-  setLang(l === 'auto' ? (s.locale.toLowerCase().startsWith('lt') ? 'lt' : 'en') : l);
+  setLang(l === 'auto' ? autoLang(s.locale) : l);
   renderAll();
 }
 function renderAll() {
@@ -1351,7 +1353,7 @@ host.onCloseRequest(async () => { if (await confirmDiscard()) host.close(); });
 (async function start() {
   const s = await host.getSettings();
   langPref = s.language || 'auto';
-  setLang(langPref === 'auto' ? (s.locale.toLowerCase().startsWith('lt') ? 'lt' : 'en') : langPref);
+  setLang(langPref === 'auto' ? autoLang(s.locale) : langPref);
   P.name = t('Untitled project');
   renderAll();
   sizePreview();

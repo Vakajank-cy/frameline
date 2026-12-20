@@ -38,7 +38,7 @@
   Export any project as vertical 9:16, square 1:1, 720p or 4K (fill or fit with black bars)
 - **Save Frame as Picture** (Ctrl+Shift+E): the frame under the playhead as a full-size PNG
 - **Projects** are saved as small `.frameline` files that point to your media
-- Full **undo/redo** and **English and Lithuanian** (Edit → Language)
+- Full **undo/redo** and **English, Lithuanian and Russian** (Edit → Language)
 
 ## Install
 
