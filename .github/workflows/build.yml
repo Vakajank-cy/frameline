@@ -44,15 +44,19 @@ jobs:
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
         run: npx electron-builder ${{ matrix.args }} --publish never
+      - name: Read the version
+        id: v
+        shell: bash
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
       - name: Make the installer (Nova Setup)
         if: runner.os == 'Windows'
         uses: Vakajank-cy/nova-setup@main
         with:
           name: Frameline
-          version: "1.1.5"
+          version: ${{ steps.v.outputs.version }}
           dir: dist/win-unpacked
           exe: Frameline.exe
-          out: dist/Frameline-Setup-1.1.5-Windows.exe
+          out: dist/Frameline-Setup-${{ steps.v.outputs.version }}-Windows.exe
           icon: assets/icon.png
           id: com.vakajank.frameline
           accent: "#ff8a3d"
